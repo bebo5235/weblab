@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Website</title>
+  <link rel="icon" href="icon weblab.png">
+
+  <!-- Import Archivo Black font -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0097b2;
+      --secondary: #5ce1e6;
+      --black: #000000;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Archivo Black', Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    header {
+      background: radial-gradient(circle at top, #111 0%, var(--black) 60%);
+      padding: 80px 10% 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav {
+      background-color: var(--black);
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--primary);
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--secondary);
+    }
+
+    nav button {
+      padding:6px 14px;
+      border-radius:20px;
+      border:1px solid var(--secondary);
+      background:transparent;
+      color:var(--secondary);
+      cursor:pointer;
+    }
+
+    section {
+      padding: 80px 10%;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    section h2 {
+      color: var(--secondary);
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .about, .services, .portfolio, .contact {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .about p {
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .services-grid, .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background-color: #111;
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid var(--primary);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 30px rgba(92, 225, 230, 0.3);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .contact form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact input, .contact textarea {
+      padding: 12px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      font-family: 'Archivo Black', Arial, Helvetica, sans-serif;
+    }
+
+    .contact button {
+      padding: 14px;
+      background-color: var(--primary);
+      color: var(--white);
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.3s;
+      font-family: 'Archivo Black', Arial, Helvetica, sans-serif;
+    }
+
+    .contact button:hover {
+      background-color: var(--secondary);
+      color: var(--black);
+    }
+
+    footer {
+      background-color: #111;
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid var(--primary);
+    }
+
+    /* Animations */
+    .fade-in {
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .skills-bar {
+      background: #222;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .skills-bar span {
+      display: block;
+      height: 14px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+
+    .timeline {
+      border-left: 3px solid var(--primary);
+      padding-left: 30px;
+    }
+
+    .timeline-item {
+      margin-bottom: 30px;
+    }
+
+    .timeline-item h4 {
+      color: var(--secondary);
+    }
+
+    /* Dynamic Effects */
+    .glow {
+      animation: glowPulse 3s infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      from { filter: drop-shadow(0 0 15px rgba(92,225,230,.3)); }
+      to { filter: drop-shadow(0 0 35px rgba(92,225,230,.7)); }
+    }
+
+    .float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0); }
+    }
+   .aa {
+  background-color: #0097b2;
+  color: #f3f1f1;
+  padding: 18px 40px;
+  border-radius: 16px;
+  text-decoration: none;
+
+  /* الحجم */
+  font-size: 1.4rem;
+
+  /* التوسيط */
+  display: inline-block;
+  margin: 40px auto 0;
+  text-align: center;
+
+  /* تأثير */
+  transition: all 0.3s ease;
+}
+
+.aa:hover {
+  background-color: #5ce1e6;
+  color: #000;
+  transform: scale(1.05);
+}
+  .brand-link {
+  color: #5ce1e6;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: inherit;
+  transition: color 0.3s ease;
+}
+
+.brand-link:hover {
+  color: #5ce1e6; /* نفس اللون – مفيش تغيير */
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.service-price {
+  margin-top: 15px;
+  font-size: 1.05rem;
+  color: var(--secondary);
+}
+
+.order-btn {
+  margin-top: 20px;
+  padding: 12px;
+  text-align: center;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: bold;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  color: #000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.order-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(92,225,230,.4);
+}
+
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:20px;">
+      <img src="Copy of Weblab.png" alt="Weblab Logo" class="glow float" style="width:220px;max-width:90%;" />
+      <p data-ar="أهلا بك في ويبلاب" data-en="Welcome to Weblab" style="color:#5ce1e6;">Welcome to Weblab</p>
+    </div>
+  </header>
+
+  <nav>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="index.html" class="brand-link" >Weblab</a>
+
+    </div>
+    <div style="display:flex;gap:30px;align-items:center;">
+      <a href="#about" data-ar="من أنا" data-en="About">About</a>
+      <a href="#skills" data-ar="المهارات" data-en="Skills">Skills</a>
+      <a href="#services" data-ar="الخدمات" data-en="Services">Services</a>
+      <a href="#portfolio" data-ar="الأعمال" data-en="Portfolio">Portfolio</a>
+      <a href="#contact" data-ar="تواصل" data-en="Contact">Contact</a>
+      <button id="langBtn">AR</button>
+    </div>
+  </nav>
+
+  <section id="about">
+    <h2 data-ar="من أنا" data-en="About Me">About Me</h2>
+    <div class="about">
+      <p data-ar="بلال وائل السيد حسن الشبكشي
+مبرمج ومطور مواقع، متخصص في تصميم وتطوير المواقع البسيطة والمتوسطة.
+
+بدأت مسيرتي التعليمية في أكاديمية 3C، وخلال أقل من 9 شهور استطعت بناء خبرة قوية في إنشاء المواقع. كما 
+أتممت كورسات في الذكاء الاصطناعي لمدة 3 شهور لتعزيز مهاراتي التقنية 
+وتوسيع قدراتي في مجال التكنولوجيا الحديثة.
+
+حاليًا، أمتلك بيزنس خاص بي وأقدم خدمات تصميم وبرمجة المواقع التي تلبي احتياجات الأفراد والشركات الصغيرة والمتوسطة.
+
+المهارات والخدمات:
+
+تطوير مواقع ويب بسيطة ومتوسطة.
+
+تصميم واجهات المستخدم وتجربة المستخدم (UI/UX).
+
+دمج تقنيات الذكاء الاصطناعي في المواقع لتحسين الأداء والتفاعل.
+
+حلول برمجية مخصصة تناسب احتياجات عملائك.
+
+رؤية ورسالة:
+أؤمن بأن كل موقع يجب أن يكون عملي، جذاب، وسهل الاستخدام. هدفي هو مساعدة الأفراد والشركات على بناء حضور رقمي قوي من خلال مواقع عالية الجودة وسريعة الأداء."
+      data-en="Bilal Wael El-Sayed Hassan El-Shebakshi
+Web developer and programmer, specialized in creating simple and medium-level websites.
+
+I started my educational journey at 3C Academy, and within less than 9 months, I built strong experience in website development. I also completed 
+a 3-month AI course to enhance my technical skills and expand my capabilities in modern technology.
+
+Currently, I run my own business and offer web design and development services tailored to the needs of individuals and small to medium-sized companies.
+
+Skills & Services:
+
+Development of simple and medium-level websites.
+
+UI/UX design.
+
+Integrating AI technologies into websites to improve performance and user interaction.
+
+Customized software solutions to meet clients’ specific needs.
+
+Vision & Mission:
+I believe that every website should be functional, attractive, and user-friendly. My goal is to help individuals and businesses establish a strong digital presence through high-quality, fast, and reliable websites.">
+Bilal Wael El-Sayed Hassan El-Shebakshi
+      </p>
+    </div>
+  </section>
+
+  <section id="skills" class="fade-in">
+    <h2 data-ar="المهارات" data-en="Skills">Skills</h2>
+    <div class="about">
+      <p data-ar="المهارات التقنية والمهنية الخاصة بي" data-en="My technical and professional skills">My technical and professional skills</p>
+      <div class="skills-bar"><span style="width:90%"></span></div>
+      <div class="skills-bar"><span style="width:80%"></span></div>
+      <div class="skills-bar"><span style="width:70%"></span></div>
+    </div>
+  </section>
+
+  <section id="services">
+  <h2 data-ar="الخدمات" data-en="Services">Services</h2>
+
+  <div class="services-grid">
+
+    <!-- Service 1 -->
+    <div class="card service-card">
+      <h3 data-ar="تطوير مواقع ويب" data-en="Web Development">
+        Web Development
+      </h3>
+
+      <p data-ar="تصميم وتطوير مواقع بسيطة ومتوسطة"
+         data-en="Design and development of simple and medium websites.">
+      </p>
+
+      <div class="service-price"
+           data-ar="السعر: يبدأ من 100 جنيه"
+           data-en="Price: Starts from 100 EGP">
+        Price: Starts from 100 EGP
+      </div>
+
+      <a href="pro_23_personl.html" class="order-btn"
+         data-ar="اطلب الخدمة" data-en="Order Service">
+        Order Service
+      </a>
+    </div>
+
+    <!-- Service 2 -->
+    <div class="card service-card">
+      <h3 data-ar="عمل امتحانات أونلاين" data-en="Online Exams">
+        Online Exams
+      </h3>
+
+      <p data-ar="عمل امتحانات أونلاين بأسلوب بسيط وتفاعلي مع الطالب"
+         data-en="Creating online exams in a simple and interactive way.">
+      </p>
+
+      <div class="service-price"
+           data-ar="السعر: يبدأ من 50 جنيه"
+           data-en="Price: Starts from 50 EGP">
+        Price: Starts from 50 EGP
+      </div>
+
+      <a href="pro_23_personl.html" class="order-btn"
+         data-ar="اطلب الخدمة" data-en="Order Service">
+        Order Service
+      </a>
+    </div>
+
+    <!-- Service 3 -->
+    <div class="card service-card">
+      <h3 data-ar="تعديل وتصليح الأكواد" data-en="Code Fixing & Editing">
+        Code Fixing & Editing
+      </h3>
+
+      <p data-ar="تصليح وتعديل أكواد HTML و CSS و JavaScript و Python"
+         data-en="Fixing and editing HTML, CSS, JavaScript, and Python code.">
+      </p>
+
+      <div class="service-price"
+           data-ar="السعر: حسب الطلب"
+           data-en="Price: On request">
+        Price: On request
+      </div>
+
+      <a href="pro_23_personl.html" class="order-btn"
+         data-ar="اطلب الخدمة" data-en="Order Service">
+        Order Service
+      </a>
+    </div>
+
+    <!-- Service 4 -->
+    <div class="card service-card">
+      <h3 data-ar="قوالب وصفحات جاهزة" data-en="Ready Templates">
+        Ready Templates
+      </h3>
+
+      <p data-ar="إنشاء صفحات تسجيل دخول وصفحات بسيطة جاهزة"
+         data-en="Creating ready-made pages such as login and simple pages.">
+      </p>
+
+      <div class="service-price"
+           data-ar="السعر: يبدأ من 200 جنيه"
+           data-en="Price: Starts from 200 EGP">
+        Price: Starts from 200 EGP
+      </div>
+
+      <a href="pro_23_personl.html" class="order-btn"
+         data-ar="اطلب الخدمة" data-en="Order Service">
+        Order Service
+      </a>
+    </div>
+
+  </div>
+</section>
+
+  <section id="experience" class="fade-in">
+    <h2 data-ar="الخبرة" data-en="Experience">Experience</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h4>2024 - Present</h4>
+        <p data-ar="خبرة عملية في المجال مع مشاريع حقيقية." data-en="Practical experience in the field with real projects.">Practical experience in the field with real projects.</p>
+      </div>
+      <div class="timeline-item">
+        <h4>2022 - 2024</h4>
+        <p data-ar="تطوير مهارات احترافية وبناء بورتفوليو." data-en="Developing professional skills and building portfolio.">Developing professional skills and building portfolio.</p>
+      </div>
+    </div>
+  </section>
+
+  
+
+  <section id="contact">
+  <div class="contact">
+    <a href="pro_23_personl.html" class="aa" data-ar="تواصل معي" data-en="Contact Me">
+      Contact Me
+    </a>
+  </div>
+</section>
+
+
+  <footer>
+    <p>© 2026 Weblab. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    let currentLang = 'en';
+    const langBtn = document.getElementById('langBtn');
+    const langElements = document.querySelectorAll('[data-ar]');
+    const placeholderElements = document.querySelectorAll('[data-placeholder-ar]');
+
+    langBtn.addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'ar' : 'en';
+      document.documentElement.lang = currentLang;
+      document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+      langElements.forEach(el => el.textContent = el.dataset[currentLang]);
+
+      placeholderElements.forEach(el => {
+        if(currentLang === 'ar') {
+          el.setAttribute('placeholder', el.dataset.placeholderAr);
+        } else {
+          el.setAttribute('placeholder', el.dataset.placeholderEn);
+        }
+      });
+
+      langBtn.textContent = currentLang === 'en' ? 'AR' : 'EN';
+    });
+
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+    sections.forEach(sec => observer.observe(sec));
+  </script>
+
+</body>
+</html>

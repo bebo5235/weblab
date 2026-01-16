@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Website</title>
+  <link rel="icon" href="icon weblab.png">
+
+  <!-- Import Archivo Black font -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0097b2;
+      --secondary: #5ce1e6;
+      --black: #000000;
+      --white: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Archivo Black', Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    header {
+      background: radial-gradient(circle at top, #111 0%, var(--black) 60%);
+      padding: 80px 10% 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    nav {
+      background-color: var(--black);
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--primary);
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: var(--secondary); }
+
+    nav button {
+      padding:6px 14px;
+      border-radius:20px;
+      border:1px solid var(--secondary);
+      background:transparent;
+      color:var(--secondary);
+      cursor:pointer;
+    }
+
+    section {
+      padding: 80px 10%;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    section.visible { opacity: 1; transform: translateY(0); }
+
+    section h2 {
+      color: var(--secondary);
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .about, .services, .portfolio, .contact { max-width: 1200px; margin: auto; }
+
+    .about p { text-align: center; font-size: 1.1rem; }
+
+    .services-grid, .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background-color: #111;
+      padding: 30px;
+      border-radius: 12px;
+      border: 1px solid var(--primary);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover { transform: translateY(-8px); box-shadow: 0 10px 30px rgba(92, 225, 230, 0.3); }
+
+    .card h3 { color: var(--primary); margin-bottom: 15px; }
+
+    .contact form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .contact input, .contact textarea {
+      padding: 12px;
+      border-radius: 6px;
+      border: none;
+      outline: none;
+      font-family: 'Archivo Black', Arial, Helvetica, sans-serif;
+    }
+
+    .contact button {
+      padding: 14px;
+      background-color: var(--primary);
+      color: var(--white);
+      border: none;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.3s;
+      font-family: 'Archivo Black', Arial, Helvetica, sans-serif;
+    }
+
+    .contact button:hover { background-color: var(--secondary); color: var(--black); }
+
+    footer {
+      background-color: #111;
+      text-align: center;
+      padding: 20px;
+      border-top: 1px solid var(--primary);
+    }
+    .aa {
+  background-color: #0097b2;
+  color: #f3f1f1;
+  padding: 18px 40px;
+  border-radius: 16px;
+  text-decoration: none;
+
+  /* الحجم */
+  font-size: 1.4rem;
+
+  /* التوسيط */
+  display: inline-block;
+  margin: 40px auto 0;
+  text-align: center;
+
+  /* تأثير */
+  transition: all 0.3s ease;
+}
+
+.aa:hover {
+  background-color: #5ce1e6;
+  color: #000;
+  transform: scale(1.05);
+}
+     
+
+
+
+    /* Animations */
+    .fade-in { animation: fadeIn 1.2s ease-in-out; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    .skills-bar { background: #222; border-radius: 20px; overflow: hidden; margin-bottom: 20px; }
+
+    .skills-bar span { display: block; height: 14px; background: linear-gradient(90deg, var(--primary), var(--secondary)); }
+
+    .timeline { border-left: 3px solid var(--primary); padding-left: 30px; }
+    .timeline-item { margin-bottom: 30px; }
+    .timeline-item h4 { color: var(--secondary); }
+
+    .glow { animation: glowPulse 3s infinite alternate; }
+    @keyframes glowPulse { from { filter: drop-shadow(0 0 15px rgba(92,225,230,.3)); } to { filter: drop-shadow(0 0 35px rgba(92,225,230,.7)); } }
+
+    .float { animation: float 6s ease-in-out infinite; }
+    @keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-12px); } 100% { transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+
+<nav>
+  <a href="index.html" class="brand-link" >Weblab</a>
+    <a href="#contact" data-ar="تواصل" data-en="Contact">Contact</a>
+    <button id="langBtn">AR</button>
+  </div>
+</nav>
+
+<!-- باقي الأقسام (about, skills, services, portfolio, experience) نفس الكود اللي بعته -->
+
+<!-- قسم تواصل مع الفورم + واتساب -->
+<section id="contact">
+  <h2 data-ar="تواصل معي" data-en="Contact Me">Contact Me</h2>
+  <div class="contact">
+    <!-- الفورم -->
+    <form id="contactForm">
+  <input
+    type="text"
+    id="name"
+    placeholder="Your Name"
+    data-placeholder-ar="اسمك"
+    data-placeholder-en="Your Name"
+  />
+  <input
+    type="tel"
+    id="phone"
+    placeholder="Your Phone"
+    data-placeholder-ar="رقمك"
+    data-placeholder-en="Your Phone"
+    required
+  />
+  <textarea
+    id="message"
+    rows="5"
+    placeholder="Your Message"
+    data-placeholder-ar="رسالتك"
+    data-placeholder-en="Your Message"
+  ></textarea>
+  <button type="submit" data-ar="أرسل الرسالة" data-en="Send Message">Send Message</button>
+</form>
+
+
+
+
+    <!-- زر واتس -->
+    
+
+
+
+
+  </div>
+</section>
+
+
+<footer>
+  <p>© 2026 Weblab. All Rights Reserved.</p>
+</footer>
+
+<script>
+  // رقمك للواتساب بالصيغة الدولية بدون +
+  const myNumber = "201116309769";
+
+  // اللغة الحالية
+  let currentLang = 'en';
+
+  // عناصر التحكم في اللغة
+  const langBtn = document.getElementById('langBtn');
+  const langElements = document.querySelectorAll('[data-ar]');
+  const placeholderElements = document.querySelectorAll('[data-placeholder-ar]');
+
+  // تغيير اللغة عند الضغط على الزر
+  langBtn.addEventListener('click', () => {
+    currentLang = currentLang === 'en' ? 'ar' : 'en';
+    document.documentElement.lang = currentLang;
+    document.body.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+    // تغيير النصوص
+    langElements.forEach(el => el.textContent = el.dataset[currentLang]);
+
+    // تغيير placeholder
+    placeholderElements.forEach(el => {
+      el.setAttribute('placeholder', currentLang === 'ar' ? el.dataset.placeholderAr : el.dataset.placeholderEn);
+    });
+
+    langBtn.textContent = currentLang === 'en' ? 'AR' : 'EN';
+  });
+
+  // فورم التواصل
+  const contactForm = document.getElementById("contactForm");
+
+  contactForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !phone || !message) {
+      alert(currentLang === "ar" ? "املأ كل الحقول" : "Fill all fields");
+      return;
+    }
+
+    // تحقق رقم العميل (مثال على رقم مصري يبدأ بـ01 ويليه 9 أرقام)
+    const phoneRegex = /^01[0-9]{9}$/;
+    if (!phoneRegex.test(phone)) {
+      alert(
+        currentLang === "ar"
+          ? "رقم الموبايل غير صحيح (مثال: 01012345678)"
+          : "Invalid phone number (e.g. 01012345678)"
+      );
+      return;
+    }
+
+    // نص الرسالة
+    const text =
+      currentLang === "ar"
+        ? `الاسم: ${name}\nرقم العميل: ${phone}\nالرسالة: ${message}`
+        : `Name: ${name}\nClient Phone: ${phone}\nMessage: ${message}`;
+
+    // فتح واتساب بالبيانات
+    window.open(
+      `https://wa.me/${myNumber}?text=${encodeURIComponent(text)}`,
+      "_blank"
+    );
+  });
+
+  // Scroll reveal for sections
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.2 });
+  sections.forEach(sec => observer.observe(sec));
+</script>
+
+</body>
+</html>
